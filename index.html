@@ -1,0 +1,56 @@
+﻿<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#192B42">
+  <title>FLIGHT NOTE — My Flight Journey</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23192b42'/%3E%3Ctext x='16' y='23' text-anchor='middle' font-size='22' fill='%23eaf4fd'%3E%E2%9C%88%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/training-areas.css">
+  <link rel="stylesheet" href="css/training-intentions.css">
+  <link rel="stylesheet" href="css/flight-debrief.css">
+  <link rel="stylesheet" href="css/flight-progress.css">
+  <script src="js/training-areas.js" defer></script>
+  <script src="js/flight-totals.js" defer></script>
+  <script src="js/training-intentions.js" defer></script>
+  <script src="js/flight-debrief.js" defer></script>
+  <script src="js/flight-progress.js" defer></script>
+  <script src="js/app.js" defer></script>
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <span class="brand-icon" aria-hidden="true">✈</span>
+        <div><strong>FLIGHT NOTE</strong><small>PERSONAL LOGBOOK</small></div>
+      </div>
+      <nav aria-label="주 메뉴">
+        <div class="nav-group" role="group" aria-labelledby="journal-nav">
+          <p id="journal-nav">비행일지</p>
+          <button type="button" class="nav active" data-page="home" aria-current="page"><span class="nav-icon icon-home" aria-hidden="true"></span>대시보드</button>
+          <button type="button" class="nav" data-page="calendar"><span class="nav-icon icon-calendar" aria-hidden="true"></span>비행 달력</button>
+          <button type="button" class="nav" data-page="new"><span class="nav-icon icon-add" aria-hidden="true"></span>새 비행 기록</button>
+        </div>
+        <div class="nav-group" role="group" aria-labelledby="training-nav">
+          <p id="training-nav">훈련과 준비</p>
+          <button type="button" class="nav" data-page="intention"><span class="nav-icon icon-briefing" aria-hidden="true"></span>훈련의향서</button>
+          <button type="button" class="nav" data-page="training"><span class="nav-icon icon-training" aria-hidden="true"></span>비행 훈련</button>
+          <a id="aviation-weather-link" class="nav nav-external" href="https://global.amo.go.kr/index.do" target="_blank" rel="noopener noreferrer" aria-label="항공 날씨 (새 탭)"><span class="nav-icon icon-briefing" aria-hidden="true"></span><span>항공 날씨</span><span class="nav-external-icon" aria-hidden="true">↗</span></a>
+          <button type="button" class="nav" data-page="airspace"><span class="nav-icon icon-airspace" aria-hidden="true"></span>훈련 공역</button>
+          <button type="button" class="nav" data-page="stats"><span class="nav-icon icon-stats" aria-hidden="true"></span>비행 통계</button>
+        </div>
+      </nav>
+    </aside>
+    <div class="main-shell">
+      <header class="topbar">
+        <button type="button" id="menuToggle" class="mobile-menu" aria-label="주 메뉴" aria-controls="sidebar" aria-expanded="false">☰</button>
+        <span class="top-label">CESSNA 172 FLIGHT LOG</span>
+        <time id="todayLabel"></time>
+      </header>
+      <main id="view" tabindex="-1"></main>
+      <footer>FLIGHT NOTE</footer>
+    </div>
+  </div>
+</body>
+</html>
