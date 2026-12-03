@@ -42,6 +42,7 @@ button:disabled { cursor: default; }
 }
 .top-label { font-size: .6875rem; letter-spacing: .14em; font-weight: 600; }
 footer { padding-block: 17px; border-top: 1px solid var(--line); color: var(--muted); font-size: .6875rem; letter-spacing: .12em; }
+.pwa-notice { margin: 0; padding: 10px clamp(16px, 4vw, 56px); background: var(--sky); color: var(--ink); font-size: .9rem; }
 .mobile-menu { display: none; }
 
 .sidebar {

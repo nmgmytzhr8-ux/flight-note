@@ -224,6 +224,10 @@ const TrainingAreas = (() => {
   }
 
   function mapMessage(message, retry = false) {
+    if (!navigator.onLine) {
+      message = '오프라인에서는 외부 지도를 불러올 수 없습니다. 공역 메모와 비행 기록은 계속 이용할 수 있습니다.';
+      retry = false;
+    }
     const banner = root.querySelector('.ta-map-message');
     banner.hidden = !message;
     banner.firstElementChild.textContent = message;
@@ -294,6 +298,7 @@ const TrainingAreas = (() => {
     map.attributionControl.removeAttribution(streetAttribution);
     clearTimeout(mapTimer);
     mapMessage('지도를 불러오는 중…');
+    if (!navigator.onLine) return;
     if (tileMode !== 'satellite') {
       try {
         const [, style] = await Promise.all([loadVectorLibrary(), quietStyle(tileMode)]);
@@ -554,6 +559,7 @@ const TrainingAreas = (() => {
   async function startMap() {
     const target = root;
     mapMessage('지도를 불러오는 중…');
+    if (!navigator.onLine) return;
     try { await loadLeaflet(); }
     catch {
       if (root === target) mapMessage('지도 모듈을 불러오지 못했습니다.', true);
@@ -956,6 +962,8 @@ const TrainingAreas = (() => {
     root.addEventListener('submit', handleSubmit);
     root.addEventListener('keydown', handleKey);
     document.addEventListener('fullscreenchange', syncFullscreen);
+    window.addEventListener('offline', showOfflineMap);
+    window.addEventListener('online', reconnectMap);
     startMap();
     placeRequest('getAll').then(places => {
       if (root !== target) return;
@@ -971,6 +979,8 @@ const TrainingAreas = (() => {
     if (!root) return;
     layerRevision++;
     document.removeEventListener('fullscreenchange', syncFullscreen);
+    window.removeEventListener('offline', showOfflineMap);
+    window.removeEventListener('online', reconnectMap);
     clearTimeout(mapTimer);
     map?.remove();
     photoUrls.forEach(url => URL.revokeObjectURL(url));
@@ -978,6 +988,15 @@ const TrainingAreas = (() => {
     root = map = base = pins = overlay = placePin = boundaries = handles = boundaryEdit = null;
     picking = false;
     overview = true;
+  }
+
+  function showOfflineMap() {
+    mapMessage('');
+  }
+
+  function reconnectMap() {
+    if (map) setTiles();
+    else startMap();
   }
 
   return { render, mount, unmount, flightArea };
